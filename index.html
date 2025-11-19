@@ -3,62 +3,152 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UH三条Ⅲ デジタル掲示板 (仮)</title>
+    <title>UHアドバイザー応募用 プロトタイプ構想ページ</title>
     <style>
+        /* --- 基本設定 --- */
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans CJK JP", "Original Yu Gothic", "Yu Gothic", "Meiryo", sans-serif;
-            line-height: 1.6;
-            padding: 40px;
-            max-width: 700px;
-            margin: 40px auto;
-            background-color: #f9f9f9;
-            border: 1px solid #ddd;
-            border-radius: 8px;
+            line-height: 2.0; /* 行間を少し広げて読みやすく */
+            color: #444;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- カードのデザイン --- */
+        .container {
+            background-color: #ffffff;
+            padding: 40px 30px; /* 横の余白を調整 */
+            width: 100%;
+            max-width: 680px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border-top: 6px solid #005bac;
             text-align: center;
         }
+
+        /* --- テキストのデザイン --- */
         h1 {
             color: #333;
-            border-bottom: 2px solid #005bac; /* 東北大学のスクールカラーを意識 */
-            padding-bottom: 10px;
+            font-size: 1.6rem;
+            margin-bottom: 40px;
+            margin-top: 10px;
+            font-weight: 700;
+            letter-spacing: 0.05em; /* 文字間隔を少し広げる */
         }
+
         p {
-            color: #555;
-            font-size: 1.1em;
+            font-size: 1.05rem;
+            margin-bottom: 2em;
+        }
+
+        strong {
+            color: #005bac;
+            font-weight: 700;
+            background: linear-gradient(transparent 70%, #dceeff 70%); /* 蛍光ペンのような強調 */
+        }
+
+        /* --- 意味のまとまりで改行させる魔法のクラス --- */
+        .ib {
+            display: inline-block; /* これを指定すると、このspanの中では勝手に改行されなくなります */
+        }
+
+        /* --- 名前と注釈 --- */
+        .name-area {
+            margin-top: 50px;
+            text-align: right;
         }
         .name {
-            text-align: right;
-            margin-top: 30px;
             font-weight: bold;
+            color: #333;
+            font-size: 1.2rem;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+            display: inline-block;
         }
+
         .note {
-            font-size: 0.9em;
-            color: #777;
-            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #666;
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            text-align: left; /* 注釈は左揃えの方が読みやすい */
+        }
+
+        /* --- スマホ向けの調整 (600px以下) --- */
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+                align-items: flex-start;
+                padding-top: 60px;
+            }
+
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 1.3rem;
+                line-height: 1.5;
+            }
+
+            p {
+                font-size: 1rem;
+                text-align: left; /* スマホでは左揃え */
+            }
+            
+            /* 挨拶文だけは中央寄せのままにする */
+            .greeting {
+                text-align: center;
+            }
         }
     </style>
 </head>
 <body>
 
-    <h1>UH三条Ⅲ デジタル掲示板 構想ページ</h1>
+    <div class="container">
+        
+        <h1>UH三条Ⅲ<br class="sp-only"> アドバイザー応募用 プロトタイプ構想ページ</h1>
 
-    <p>
-        UHアドバイザー応募者の <strong>伊藤 奨真</strong> です。<br>
-        このページにアクセスいただき、ありがとうございます。
-    </p>
+        <p class="greeting">
+            UH三条Ⅲアドバイザー応募者の<br>
+            <strong>伊藤 奨真</strong> です。<br>
+            <span style="font-size: 0.9em; color: #666;">このページにアクセスいただき、ありがとうございます。</span>
+        </p>
 
-    <p>
-        現在、UH入居者間の交流活性化と情報共有の円滑化を目指す<br>
-        <strong>「UH入居者専用デジタル掲示板」</strong>のプロトタイプを鋭意制作中です。
-    </p>
+        <p>
+            現在、<span class="ib">UH入居者間の交流活性化と</span>
+            <span class="ib">情報共有の円滑化を目指す、</span><br class="pc-only">
+            <strong>「UH入居者専用デジタルプラットフォーム」</strong>の<br class="pc-only">
+            <span class="ib">プロトタイプを鋭意制作中です。</span>
+        </p>
 
-    <p class="note">
-        完成次第、このページにてプロトタイプのリンクを公開いたします。<br>
-        （面接までには、簡易的な機能デモをご覧いただけるよう準備を進めております。）
-    </p>
+        <div class="note">
+            <p style="margin:0; line-height: 1.8;">
+                <strong>💡 制作状況について</strong><br>
+                完成次第、このページにて<span class="ib">プロトタイプのリンクを公開いたします。</span><br>
+                <br>
+                なお、面接当日までには、<span class="ib">一部機能の簡易的なデモを</span>
+                <span class="ib">ご覧いただけるよう、</span>
+                <span class="ib">準備を進めております。</span>
+            </p>
+        </div>
 
-    <p class="name">
-        伊藤 奨真
-    </p>
+        <div class="name-area">
+            <span class="name">伊藤 奨真</span>
+        </div>
+
+    </div>
 
 </body>
 </html>
