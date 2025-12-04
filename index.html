@@ -3,152 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UHアドバイザー応募用 プロトタイプ構想ページ</title>
+    <title>UH三条III デジタルプラットフォーム（プロトタイプ）</title>
     <style>
-        /* --- 基本設定 --- */
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans CJK JP", "Original Yu Gothic", "Yu Gothic", "Meiryo", sans-serif;
-            line-height: 2.0; /* 行間を少し広げて読みやすく */
-            color: #444;
-            background-color: #f0f2f5;
-            margin: 0;
-            padding: 20px;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* --- カードのデザイン --- */
-        .container {
-            background-color: #ffffff;
-            padding: 40px 30px; /* 横の余白を調整 */
-            width: 100%;
-            max-width: 680px;
-            border-radius: 16px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-            border-top: 6px solid #005bac;
-            text-align: center;
-        }
-
-        /* --- テキストのデザイン --- */
-        h1 {
-            color: #333;
-            font-size: 1.6rem;
-            margin-bottom: 40px;
-            margin-top: 10px;
-            font-weight: 700;
-            letter-spacing: 0.05em; /* 文字間隔を少し広げる */
-        }
-
-        p {
-            font-size: 1.05rem;
-            margin-bottom: 2em;
-        }
-
-        strong {
-            color: #005bac;
-            font-weight: 700;
-            background: linear-gradient(transparent 70%, #dceeff 70%); /* 蛍光ペンのような強調 */
-        }
-
-        /* --- 意味のまとまりで改行させる魔法のクラス --- */
-        .ib {
-            display: inline-block; /* これを指定すると、このspanの中では勝手に改行されなくなります */
-        }
-
-        /* --- 名前と注釈 --- */
-        .name-area {
-            margin-top: 50px;
-            text-align: right;
-        }
-        .name {
-            font-weight: bold;
-            color: #333;
-            font-size: 1.2rem;
-            border-bottom: 1px solid #ccc;
-            padding-bottom: 5px;
-            display: inline-block;
-        }
-
-        .note {
-            font-size: 0.9rem;
-            color: #666;
-            background-color: #f8f9fa;
-            padding: 20px;
-            border-radius: 8px;
-            margin-top: 30px;
-            text-align: left; /* 注釈は左揃えの方が読みやすい */
-        }
-
-        /* --- スマホ向けの調整 (600px以下) --- */
-        @media (max-width: 600px) {
-            body {
-                padding: 15px;
-                align-items: flex-start;
-                padding-top: 60px;
-            }
-
-            .container {
-                padding: 30px 20px;
-            }
-
-            h1 {
-                font-size: 1.3rem;
-                line-height: 1.5;
-            }
-
-            p {
-                font-size: 1rem;
-                text-align: left; /* スマホでは左揃え */
-            }
-            
-            /* 挨拶文だけは中央寄せのままにする */
-            .greeting {
-                text-align: center;
-            }
-        }
+        body { font-family: "Helvetica Neue", Arial, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; background-color: #f9f9f9; }
+        header { text-align: center; margin-bottom: 40px; padding-bottom: 20px; border-bottom: 2px solid #0056b3; }
+        h1 { color: #0056b3; margin-bottom: 10px; }
+        .intro { text-align: center; font-size: 1.1em; color: #555; margin-bottom: 40px; }
+        
+        .card { background: white; border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); transition: transform 0.2s; }
+        .card:hover { transform: translateY(-3px); box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .card h2 { margin-top: 0; color: #333; }
+        .status-badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 0.8em; margin-left: 10px; color: white; vertical-align: middle; }
+        .status-ready { background-color: #28a745; } /* 稼働中/プロトタイプ */
+        .status-wip { background-color: #ffc107; color: #333; } /* 準備中/構想中 */
+        
+        .btn { display: inline-block; background-color: #0056b3; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; margin-top: 10px; }
+        .btn:hover { background-color: #003d80; }
+        .btn.disabled { background-color: #ccc; pointer-events: none; }
+        
+        footer { text-align: center; margin-top: 50px; font-size: 0.9em; color: #777; }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        
-        <h1>UH三条Ⅲ<br class="sp-only"> アドバイザー応募用 プロトタイプ構想ページ</h1>
+<header>
+    <h1>UH三条III デジタルプラットフォーム<br />（プロトタイプ）</h1>
+</header>
 
-        <p class="greeting">
-            UH三条Ⅲアドバイザー応募者の<br>
-            <strong>伊藤 奨真</strong> です。<br>
-            <span style="font-size: 0.9em; color: #666;">このページにアクセスいただき、ありがとうございます。</span>
-        </p>
+<div class="intro">
+    <p>UHアドバイザー応募 プロトタイプ用ポータルサイト</p>
+    <p>ユニットの垣根を超えた交流と、快適な生活サポートを実現するプラットフォーム構想です。</p>
+</div>
 
-        <p>
-            現在、<span class="ib">UH入居者間の交流活性化と</span>
-            <span class="ib">情報共有の円滑化を目指す、</span><br class="pc-only">
-            <strong>「UH入居者専用デジタルプラットフォーム」</strong>の<br class="pc-only">
-            <span class="ib">プロトタイプを鋭意制作中です。</span>
-        </p>
+<div class="card">
+    <h2>
+        1. デジタル掲示板
+        <span class="status-badge status-ready">プロトタイプ</span>
+    </h2>
+    <p><strong>目的：</strong>ユニットを超えた日常的な交流の促進</p>
+    <ul>
+        <li>イベント情報の告知・参加者募集</li>
+        <li>「語学練習相手」や「趣味の仲間」の募集</li>
+        <li>Google認証によるドメイン制限（セキュリティ）</li>
+    </ul>
+    <a href="https://jr2vbk.github.io/uh-bbs/" class="btn">掲示板を開く</a>
+</div>
 
-        <div class="note">
-            <p style="margin:0; line-height: 1.8;">
-                <strong>💡 制作状況について</strong><br>
-                完成次第、このページにて<span class="ib">プロトタイプのリンクを公開いたします。</span><br>
-                <br>
-                なお、面接当日までには、<span class="ib">一部機能の簡易的なデモを</span>
-                <span class="ib">ご覧いただけるよう、</span>
-                <span class="ib">準備を進めております。</span>
-            </p>
-        </div>
+<div class="card">
+    <h2>
+        2. UH入居者専用Q&A・FAQ
+        <span class="status-badge status-ready">プロトタイプ</span>
+    </h2>
+    <p><strong>目的：</strong>生活上のアドバイス交換とトラブルの早期解決</p>
+    <ul>
+        <li>過去のトラブル事例（排水溝の詰まり等）のFAQ閲覧</li>
+        <li>先輩アドバイザーによる生活の知恵</li>
+        <li>質問投稿フォーム（将来実装予定）</li>
+    </ul>
+    <a href="https://jr2vbk.github.io/uh-faq/" class="btn">FAQサイトを開く</a>
+</div>
 
-        <div class="name-area">
-            <span class="name">伊藤 奨真</span>
-        </div>
+<div class="card">
+    <h2>
+        3. 生活情報・不用品シェア
+        <span class="status-badge status-wip">将来実装予定</span>
+    </h2>
+    <p><strong>目的：</strong>退去時の不用品譲渡や近隣情報の共有</p>
+    <p>入居者同士で助け合える仕組みを構築します。</p>
+</div>
 
-    </div>
+<footer>
+    <p>作成者: 伊藤 奨真</p>
+</footer>
 
 </body>
 </html>
